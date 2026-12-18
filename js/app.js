@@ -58,6 +58,27 @@
     }
   };
 
+  // --- PERFORMANCE HELPERS ---
+  function debounce(fn, delay) {
+    var timer = null;
+    return function () {
+      var ctx = this, args = arguments;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        fn.apply(ctx, args);
+      }, delay);
+    };
+  }
+
+  // DOM element cache for frequently queried nodes
+  var domCache = {};
+  function getCachedElement(id) {
+    if (domCache[id] === undefined) {
+      domCache[id] = document.getElementById(id);
+    }
+    return domCache[id];
+  }
+
   // --- APP STATE ---
   let initialProgress = {};
   try {
@@ -456,9 +477,18 @@
     }
 
     input.oninput = function (e) {
-      search(e.target.value);
+      debouncedTranslatorSearch(e.target.value);
     };
-
+  }
+  
+  // Debounced translator search
+  var debouncedTranslatorSearch = debounce(function (query) {
+    search(query);
+  }, 300);
+  
+  // Initial render on load
+  renderResult(TRANSLATIONS[0]);
+  
     const popularTags = ['exe', 'Start Menu', 'C: Drive', 'Control Panel', 'Office', 'Task Manager', 'Windows Update', 'Antivirus', 'Steam'];
     quickTagContainer.innerHTML = popularTags.map(function (tag) {
       return '<button type="button" class="quick-tag-btn" data-query="' + tag + '">' + tag + '</button>';
@@ -600,9 +630,13 @@
 
     if (searchInput) {
       searchInput.oninput = function (e) {
-        renderApps(currentCat, e.target.value);
+        debouncedWhiskerSearch(e.target.value);
       };
     }
+
+    var debouncedWhiskerSearch = debounce(function (query) {
+      renderApps(currentCat, query);
+    }, 300);
 
     if (appsList) {
       appsList.onclick = function (e) {
