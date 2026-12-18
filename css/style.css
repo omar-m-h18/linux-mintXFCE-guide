@@ -812,11 +812,67 @@ button {
   transition: all 0.2s ease;
 }
 
-@media (max-width: 600px) {
-  .whisker-container {
-    grid-template-columns: 1fr;
+  @media (max-width: 600px) {
+    .whisker-container {
+      grid-template-columns: 1fr;
+    }
+    .whisker-container, .whisker-sidebar, .whisker-container, .xfce-window {
+      padding: 1rem !important;
+    }
+    .whisker-container, .whisker-simulator, .xfce-window {
+      border-radius: var(--radius-lg) !important;
+    }
+    .whisker-simulator, .xfce-window {
+      margin-bottom: 1.5rem !important;
+    }
+    .whisker-container {
+      margin-bottom: 1.25rem !important;
+    }
+    .whisker-apps-list {
+      padding: 0 0.5rem !important;
+    }
+    .whisker-search-input {
+      padding: 0.75rem !important;
+      font-size: 1rem !important;
+    }
+    .sim-btn {
+      padding: 0.75rem 1rem !important;
+      font-size: 1rem !important;
+    }
+    .module-card {
+      border-radius: var(--radius-lg) !important;
+      margin-bottom: 1.25rem !important;
+    }
+    .progress-widget-fill {
+      height: 1.5rem !important;
+    }
   }
-}
+  @media (max-width: 500px) {
+    .container {
+      padding: 1rem !important;
+    }
+    .nav-inner {
+      padding: 0.5rem !important;
+    }
+    .brand-text h1 {
+      font-size: 1.5rem !important;
+    }
+    .brand-tag {
+      font-size: 0.85rem !important;
+    }
+    .progress-widget-text {
+      font-size: 0.85rem !important;
+    }
+    .progress-level-text {
+      font-size: 0.85rem !important;
+    }
+    .progress-widget-bar {
+      margin: 0.5rem 0 !important;
+    }
+    .progress-widget-bar .progress-widget-fill {
+      height: 1.25rem !important;
+    }
+  }
 
 .whisker-sidebar {
   background: var(--bg-tertiary);

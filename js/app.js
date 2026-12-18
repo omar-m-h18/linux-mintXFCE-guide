@@ -60,16 +60,13 @@
 
   // --- PERFORMANCE HELPERS ---
   function debounce(fn, delay) {
-    var timer = null;
-    return function () {
-      var ctx = this, args = arguments;
+    let timer;
+    return function (...args) {
       clearTimeout(timer);
-      timer = setTimeout(function () {
-        fn.apply(ctx, args);
-      }, delay);
+      timer = setTimeout(() => fn(...args), delay);
     };
   }
-
+  
   // DOM element cache for frequently queried nodes
   var domCache = {};
   function getCachedElement(id) {
