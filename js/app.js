@@ -1385,7 +1385,7 @@ if (progress >= 100) {
   };
 
   const GAMI_TITLES = [
-    'Every taste counts — light them all up!',
+    'Every station counts — light them all up!',
     '🔥 Streak: 1 badge lit — keep going!',
     '🔥🔥 Streak: 2 badges — you are on a roll!',
     '🔥🔥🔥 Streak: 3 badges — over halfway!',
@@ -1458,7 +1458,7 @@ if (progress >= 100) {
     if (ring) {
       ring.style.setProperty('--gami-pct', String(clamp));
       ring.setAttribute('aria-valuenow', String(gamiStreak));
-      ring.setAttribute('aria-label', 'Achievement ring showing ' + gamiStreak + ' of ' + gamiTotal + ' tastes');
+      ring.setAttribute('aria-label', 'Achievement ring showing ' + gamiStreak + ' of ' + gamiTotal + ' stations');
     }
     if (countEl) countEl.textContent = String(gamiStreak);
     if (titleEl && GAMI_TITLES[gamiStreak]) titleEl.textContent = GAMI_TITLES[gamiStreak];
@@ -1835,8 +1835,12 @@ if (progress >= 100) {
       const nextBtn = document.getElementById('coach-next-btn');
       if (nextBtn) nextBtn.textContent = '🎉 All five goals done';
     } else {
+      // Keep the next step pending (stepIndex -1) so the first click on Next
+      // spotlights step 1 of the new goal instead of skipping to step 2.
       guideState.current = nextN;
-      guideState.stepIndex = 0;
+      guideState.stepIndex = -1;
+      const nextBtn = document.getElementById('coach-next-btn');
+      if (nextBtn) nextBtn.textContent = 'Next goal →';
       guideRenderTrack();
     }
   }
@@ -1933,6 +1937,37 @@ if (progress >= 100) {
     guideRenderTrack();
   }
 
+  // --- 10d. BACK TO TOP (long page quality-of-life control) ---
+  function initBackToTop() {
+    const btn = document.getElementById('back-to-top');
+    if (!btn) return;
+
+    let ticking = false;
+    function syncVisibility() {
+      ticking = false;
+      btn.hidden = window.scrollY < 700;
+    }
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      if (typeof window.requestAnimationFrame === 'function') {
+        window.requestAnimationFrame(syncVisibility);
+      } else {
+        syncVisibility();
+      }
+    }
+
+    btn.onclick = function () {
+      const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      const brand = document.querySelector('.brand');
+      if (brand && typeof brand.focus === 'function') brand.focus({ preventScroll: true });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    syncVisibility();
+  }
+
   // --- 11. BULLETPROOF BOOTSTRAP ---
   function bootstrap() {
     try {
@@ -1946,6 +1981,7 @@ if (progress >= 100) {
       initTerminalSimulator();
       gamiInit();
       initGuide();
+      initBackToTop();
     } catch (err) {
       if (typeof console !== 'undefined' && console.error) {
         console.error('Error during Mint Guide initialization:', err);

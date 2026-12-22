@@ -44,7 +44,7 @@
         Click around a real-feeling Mint desktop in your browser — no install, no risk, five minutes. Then decide.
       </p>
       <div class="hero-cta">
-        <a href="#taste" class="sim-btn sim-btn-primary">Start tasting</a>
+        <a href="#taste" class="sim-btn sim-btn-primary">Click to try</a>
       </div>
     </div>
   </section>
@@ -66,7 +66,7 @@
   <!-- In-session stage track & badge tracker (never saved, resets on reload) -->
   <section class="gami-strip" aria-label="Tasting streak and guided stage track">
     <div class="container gami-strip-inner">
-      <div class="gami-ring" id="gami-ring" style="--gami-pct: 0;" role="img" aria-label="Achievement ring showing 0 of 5 tastes">
+      <div class="gami-ring" id="gami-ring" style="--gami-pct: 0;" role="img" aria-label="Achievement ring showing 0 of 5 stations">
         <div class="gami-ring-inner">
           <span class="gami-ring-count" id="gami-ring-count">0</span>
           <span class="gami-ring-denom">/ 5</span>
@@ -74,7 +74,7 @@
       </div>
       <div class="gami-info">
         <div class="gami-kicker">🔥 In-session tasting streak</div>
-        <div class="gami-title" id="gami-title" aria-live="polite">Every taste counts — light them all up!</div>
+        <div class="gami-title" id="gami-title" aria-live="polite">Every station counts — light them all up!</div>
         <div class="gami-msg" id="gami-msg">Break it, fix it, launch, install, and explore. Earn all five badges below — nothing is saved, it resets with this page.</div>
       </div>
       <div class="gami-dots" aria-label="Five achievement badges">
@@ -607,6 +607,8 @@
 
   <!-- Celebration confetti layer (injected with animated pieces on badge unlocks) -->
   <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" hidden>↑<span class="back-to-top-label">Top</span></button>
 
   <script src="js/app.js"></script>
 </body>

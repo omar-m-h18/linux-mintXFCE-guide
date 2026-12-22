@@ -63,6 +63,7 @@ linux-mintXFCE-guide/
 | **Preview Modal** | `#mock-preview-modal` | `#mock-modal-title`, `#mock-modal-body`, `#mock-modal-close-btn` |
 | **Guide Drawer** | `#guide-drawer` | `#guide-drawer-title`, `#guide-drawer-body`, `#guide-drawer-close`, `#guide-drawer-scrim` |
 | **Coach Layer** | `#coach-layer` | `#coach-hole`, `#coach-bubble`, `#coach-stage-num`, `#coach-bubble-title`, `#coach-bubble-hint`, `#coach-bubble-steps`, `#coach-next-btn`, `#coach-skip-btn`, `#coach-exit-btn` |
+| **Back to Top** | `#back-to-top` | `.back-to-top-label` (appears after 700px scroll; smooth-scrolls to top, skips animation under reduced motion) |
 
 ---
 
@@ -72,6 +73,7 @@ linux-mintXFCE-guide/
 - `safeStorage`: Resilient wrapper providing `.getItem(key)`, `.setItem(key, val)`, and `.removeItem(key)` with in-memory fallback.
 - `initTheme()`: Manages dark/light theme toggle (calls `applyTheme()`), binds click events on `#theme-toggle-btn`, and syncs with `safeStorage` keys `mint_theme` and `mint_guide_theme`.
 - `initWindowControls()`: Attaches event listeners to mock desktop window buttons (`.xfce-btn-min`, `.xfce-btn-max`, `.xfce-btn-close`) across all modules.
+- `initBackToTop()`: Toggles `#back-to-top` visibility past 700px of scroll (rAF-throttled passive scroll listener) and scrolls to top on click; uses no storage.
 
 ### 3.2 Key Data Dictionaries
 - **`COMMANDS`** (Terminal REPL): Dictionary mapping command strings (`pwd`, `ls`, `uname -a`, `free -h`, `cat welcome_notes.txt`, `neofetch`, etc.) to HTML response strings.
